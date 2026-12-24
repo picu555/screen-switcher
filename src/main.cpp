@@ -41,7 +41,8 @@ static LRESULT CALLBACK proc(HWND h,UINT m,WPARAM w,LPARAM l){ if(m==taskbarMsg&
   case WM_THUMBS:{ unique_ptr<pair<Thumb,Thumb>> t((pair<Thumb,Thumb>*)l); if(t->first.w)app.thumb[0]=move(t->first); if(t->second.w)app.thumb[1]=move(t->second); panelThumbs(); return 0; }
   case WM_TVMSG:{ unique_ptr<wstring> s((wstring*)l); app.tvStatus=*s; settingsRedraw(); return 0; }
   case WM_TVDONE:{ unique_ptr<TvDone> d((TvDone*)l); app.tvBusy=false; app.tvStatus.clear(); const wchar_t*e[]={L"",L"No TV found. Turn it on and try again",L"The TV said no. Try again and choose Yes",L"The TV didn't answer. Try again",L"Connected, but couldn't finish. Try again"}; if(d->r)app.tvStatus=e[d->r]; else { app.cfg.tvIp=d->ip;app.cfg.tvMac=d->mac;app.cfg.tvKey=d->key;app.cfg.tvInput=d->input; app.tvStatus=L"Connected. Which plug on the TV is your PC in?"; settingsRedraw(); int k=askPlug(d->input); if(k)app.cfg.tvInput="HDMI_"+to_string(k); app.tvStatus=app.cfg.tvInput.empty()?L"Pick a plug to finish. Press Set up again":L""; save(); } settingsRedraw(); return 0; }
-  case WM_DISPLAYCHANGE: case WM_SETTINGCHANGE: SetTimer(h,1,900,nullptr); break;
+  case WM_DISPLAYCHANGE: refreshState(); bubbleRecenter(); SetTimer(h,1,900,nullptr); break;
+  case WM_SETTINGCHANGE: SetTimer(h,1,900,nullptr); break;
   case WM_TIMER: KillTimer(h,1); refreshState();save();tray(false);settingsRedraw(); return 0;
   case WM_SHOWAPP: settingsOpen(); return 0;
   case WM_ENDSESSION: if(w)save(); return 0;

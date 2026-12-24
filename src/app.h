@@ -10,6 +10,6 @@ std::wstring describe(int role,bool withSize);
 // panel
 void panelInit(); void panelOpen(bool fromHotkey); void panelNext(); bool panelVisible(); void panelClose(); void panelThumbs();
 // bubble
-void bubbleShow(int icon,const std::wstring&text,int ms,bool spin=false); void bubbleAsk(int seconds); void bubbleHide();
+void bubbleShow(int icon,const std::wstring&text,int ms,bool spin=false); void bubbleAsk(int seconds); void bubbleHide(); void bubbleRecenter();
 // settings
 void settingsOpen(); void settingsRedraw(); int askPlug(const std::string&shown);
