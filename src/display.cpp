@@ -60,6 +60,7 @@ bool apply(Config&c,int setup){
     if(r!=ERROR_SUCCESS)return false;
     for(int i=0;i<25;i++){ st=query(c); if(layoutOk(st,setup))break; Sleep(200); }
     if(!layoutOk(st,setup))return false;
+    Sleep(700); st=query(c); // a screen that just woke up needs a moment before its refresh rate is touched
   }
   if(setup>=BOTH_MON&&!st.s[primaryRole(setup)].primary){ // slide the desktop so the chosen screen sits at 0,0
     Paths p;Modes m; if(!qdc(QDC_ONLY_ACTIVE_PATHS,p,m))return false; auto&t=st.s[primaryRole(setup)].rc; for(auto&x:m) if(x.infoType==DISPLAYCONFIG_MODE_INFO_TYPE_SOURCE){x.sourceMode.position.x-=t.left;x.sourceMode.position.y-=t.top;}
