@@ -37,4 +37,4 @@ Your settings are kept in `%LOCALAPPDATA%\ScreenSwitcher`. That file has the TV'
 ## Build it
 On Linux with `g++-mingw-w64-x86-64-posix`: run `./build.sh`. Add `--demo` when opening the app to try it with pretend screens.
 
-The TV pairing message comes from [lgtv2](https://github.com/hobbyquaker/lgtv2) (MIT licence, see `lgtv2-LICENSE.txt`).
+The TV pairing message comes from [lgtv2](https://github.com/hobbyquaker/lgtv2) (MIT licence, see `third-party/lgtv2-LICENSE.txt`).
