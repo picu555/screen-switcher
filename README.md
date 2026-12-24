@@ -20,7 +20,7 @@ Made for **one monitor and one LG TV** connected to the same Windows PC.
 - Tested on real hardware with one setup so far, so please report anything odd.
 
 ## Use it
-Download `ScreenSwitcher.exe` from the [Releases page](../../releases) and open it. Settings opens the first time.
+**[Download ScreenSwitcher.exe](https://github.com/picu555/screen-switcher/raw/main/download/ScreenSwitcher.exe)** and open it. Settings opens the first time.
 Windows may show a warning because the app is new and unsigned.
 
 | Keys | What they do |
