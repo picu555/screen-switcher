@@ -15,13 +15,13 @@ wstring toW(const string&s){ wstring o; for(size_t i=0;i<s.size();){ unsigned ch
 string saveConfig(const Config&c){ ostringstream o;
   for(int i=0;i<HK_COUNT;i++) o<<"hotkey"<<i<<"="<<c.hk[i].mods<<","<<c.hk[i].vk<<"\n";
   for(int r=0;r<2;r++){ o<<"screen"<<r<<"="<<toU8(c.path[r])<<"\nhz"<<r<<"="<<c.hz[r]<<"\nlast"<<r<<"="<<c.last[r].w<<","<<c.last[r].h<<","<<c.last[r].hz<<","<<c.last[r].hdr<<"\nname"<<r<<"="<<toU8(c.last[r].name)<<"\n"; }
-  o<<"tvIp="<<c.tvIp<<"\ntvMac="<<c.tvMac<<"\ntvKey="<<c.tvKey<<"\ntvInput="<<c.tvInput<<"\nstartup="<<c.startup<<"\n"; return o.str(); }
+  o<<"tvIp="<<c.tvIp<<"\ntvMac="<<c.tvMac<<"\ntvKey="<<c.tvKey<<"\ntvInput="<<c.tvInput<<"\nstartup="<<c.startup<<"\nlabel="<<c.label<<"\nlabelOff="<<c.labelOff<<"\n"; return o.str(); }
 Config loadConfig(const string&t){ Config c; if(t.empty())return c; map<string,string> m; istringstream in(t); string l;
   while(getline(in,l)){ if(!l.empty()&&l.back()=='\r')l.pop_back(); auto p=l.find('='); if(p!=string::npos)m[l.substr(0,p)]=l.substr(p+1); }
   if(m.empty())return c; c.firstRun=false;
   for(int i=0;i<HK_COUNT;i++){ auto it=m.find("hotkey"+to_string(i)); if(it!=m.end()){int a=0,b=0; if(sscanf(it->second.c_str(),"%d,%d",&a,&b)==2)c.hk[i]={a&15,b&255};} }
   for(int r=0;r<2;r++){ string k=to_string(r); c.path[r]=toW(m["screen"+k]); c.hz[r]=max(0,atoi(m["hz"+k].c_str())); int h=0; sscanf(m["last"+k].c_str(),"%d,%d,%d,%d",&c.last[r].w,&c.last[r].h,&c.last[r].hz,&h); c.last[r].hdr=h; c.last[r].name=toW(m["name"+k]); }
-  c.tvIp=m["tvIp"];c.tvMac=m["tvMac"];c.tvKey=m["tvKey"];c.tvInput=m["tvInput"]; c.startup=m.count("startup")?m["startup"]=="1":true; return c; }
+  c.tvIp=m["tvIp"];c.tvMac=m["tvMac"];c.tvKey=m["tvKey"];c.tvInput=m["tvInput"]; c.startup=m.count("startup")?m["startup"]=="1":true; c.label=!m.count("label")||m["label"]=="1"; c.labelOff=atoi(m["labelOff"].c_str()); return c; }
 static int tvScore(const Target&t){ wstring n=t.name; for(auto&ch:n)ch=towupper(ch); int s=t.hdmi?1:0; if(n.find(L"LG TV")!=wstring::npos)s+=10; else if(n.find(L"TV")!=wstring::npos)s+=5; return s; }
 void classify(const vector<Target>&t,Config&c,int out[2]){
   out[0]=out[1]=-1; vector<int> left;

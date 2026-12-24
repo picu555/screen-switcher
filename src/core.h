@@ -18,7 +18,7 @@ struct Config{
   int hz[2]={0,0};           // 0 = highest
   Last last[2];
   std::string tvIp,tvMac,tvKey,tvInput;
-  bool startup=true,firstRun=true;
+  bool startup=true,firstRun=true,label=true; int labelOff=0; // label: taskbar text, and how far it was dragged left
   Config();
   bool tvReady()const{return !tvKey.empty()&&!tvIp.empty()&&!tvMac.empty()&&!tvInput.empty();}
 };

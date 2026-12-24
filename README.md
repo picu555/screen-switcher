@@ -8,6 +8,7 @@ A small Windows app for switching between a monitor and an LG TV.
 
 - **Monitor only, TV only, or both** (with either one as the main screen)
 - Shows what's on each screen, the refresh rate, picture size and HDR
+- A small label on the taskbar showing what's on, such as "Monitor · 240 Hz". Drag it sideways to move it, or turn it off in Settings
 - Hotkeys you can change, and an icon at the bottom right of the screen
 - Turns the LG TV on by itself before switching
 - Sizes itself to fit the screen it is on
