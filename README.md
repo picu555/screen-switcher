@@ -2,6 +2,8 @@
 
 A small Windows app for switching between a monitor and an LG TV.
 
+![The switcher, shown with sample screens](docs/switcher.png)
+
 > **For LG TVs only.** Turning the TV on and picking the right input uses LG's own system (webOS). Other TV brands are not supported.
 
 - **Monitor only, TV only, or both** (with either one as the main screen)
